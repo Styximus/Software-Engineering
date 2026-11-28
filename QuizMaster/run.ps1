@@ -6,7 +6,7 @@ $sources = @(Get-ChildItem (Join-Path $PSScriptRoot 'src/main/java') -Filter '*.
 if ($Test -or $Screenshots) {
     $sources += @(Get-ChildItem (Join-Path $PSScriptRoot 'src/test/java') -Filter '*.java' -Recurse | ForEach-Object FullName)
 }
-& javac -encoding UTF-8 --release 17 -d $classes @sources
+& javac -encoding UTF-8 --release 21 -d $classes @sources
 if ($LASTEXITCODE -ne 0) { throw 'Kompilierung fehlgeschlagen.' }
 Copy-Item (Join-Path $PSScriptRoot 'src/main/resources/*') -Destination $classes -Recurse -Force
 if ($Test -or $Screenshots) {
