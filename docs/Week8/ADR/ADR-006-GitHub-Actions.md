@@ -14,7 +14,11 @@ QuizMaster liegt auf GitHub. Mehrere Teammitglieder ändern Editor, Quiz und Wor
 
 Wir wählen GitHub Actions mit einem von GitHub betriebenen Windows-Runner. Das passt zum bestehenden Review-Prozess und zur Desktop-Umgebung des Teams. Die Build-Regeln stehen in der Maven-POM und lassen sich lokal ausführen. [GitHub-Dokumentation zu Java mit Maven](https://docs.github.com/en/actions/tutorials/build-and-test-code/java-with-maven)
 
-Der Workflow startet bei jedem Push und bei Pull Requests nach `main`. Maven kompiliert mit Temurin 21 für Java 17 und packt Anwendung, Schriften und Karten in ein ausführbares JAR. Anschließend läuft der vorhandene Test-Runner gegen genau dieses Paket. Swing rendert ohne sichtbares Fenster, der Workshop-Test verwendet einen temporären Katalog und HTTP auf der Loopback-Adresse. Nach erfolgreicher Prüfung steht das JAR im Workflow-Lauf zum Download bereit. [Workflow](../../../.github/workflows/quizmaster.yml)ы
+Der Workflow startet bei jedem Push und bei Pull Requests nach `main`. Maven kompiliert mit Temurin 21 für Java 21 und packt Anwendung, Schriften und Karten in ein ausführbares JAR. Anschließend läuft der vorhandene Test-Runner gegen genau dieses Paket. Swing rendert ohne sichtbares Fenster, der Workshop-Test verwendet einen temporären Katalog und HTTP auf der Loopback-Adresse. Nach erfolgreicher Prüfung steht das JAR im Workflow-Lauf zum Download bereit. [Workflow](../../../.github/workflows/quizmaster.yml)
+
+## Status
+
+Vorgeschlagen. Die Pipeline läuft auf `main`. Die Entscheidung liegt dem Team zur Prüfung vor. [SCRUM-63](https://softwareengineeringsite.atlassian.net/browse/SCRUM-63)
 
 ## Konsequenzen
 
